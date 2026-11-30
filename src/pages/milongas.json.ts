@@ -3,7 +3,7 @@ import { MILONGAS, MILONGA_UPDATED_AT, countriesWithCounts } from '../lib/milong
 
 export const prerender = true;
 
-/** Every milonga listing on the site, from all sources (Hoy Milonga, tango-calendar.de). */
+/** Every milonga listing on the site, from all sources (see src/lib/milongas.ts). */
 export const GET: APIRoute = () =>
   new Response(
     JSON.stringify({

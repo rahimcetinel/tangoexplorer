@@ -5,7 +5,7 @@ type MilongaRecord = { id: string; name: string; region: string; city: string; s
 
 /**
  * Pick a listing from the public JSON instead of pinning a title: the source
- * sites rename their milongas (tango-calendar.de turned "Noche Azul" into
+ * sites rename their milongas (one German source turned "Noche Azul" into
  * "Milonga Azul" on 2026-11-18), which used to break the live E2E run.
  */
 async function milongaFromJson(
@@ -50,25 +50,6 @@ test('the toolbar surfaces cities and the country switch', async ({ page }) => {
   await page.locator('[data-milonga-region-top]').selectOption('turkiye');
   await expect.poll(() => searchParams(page).get('region')).toBeNull();
   await expect(page.locator('[data-milonga-id]').first()).toBeVisible();
-});
-
-test('the German source fills Frankfurt and names its source', async ({ page, request }) => {
-  const target = await milongaFromJson(
-    request,
-    (item) => item.region === 'germany' && item.city === 'Frankfurt' && item.source === 'tangocalendar',
-  );
-  test.skip(!target, 'tango-calendar.de lists no Frankfurt milonga right now');
-
-  await page.goto('/milongas?region=germany&city=Frankfurt');
-  const item = page.locator('[data-milonga-id]', { hasText: target!.name }).first();
-  await expect(item).toBeVisible();
-  await expect(page.locator('[data-milonga-region]')).toHaveValue('germany');
-
-  await item.click();
-  await expect(page.locator('[data-milonga-detail] .app-source a')).toHaveAttribute(
-    'href',
-    /tango-calendar\.de/,
-  );
 });
 
 test('region, city, day, and type filters rewrite the URL', async ({ page }) => {

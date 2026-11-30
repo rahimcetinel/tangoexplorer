@@ -1,7 +1,6 @@
 import atJson from '../data/milongas-at.json';
 import chJson from '../data/milongas-ch.json';
 import czJson from '../data/milongas-cz.json';
-import deJson from '../data/milongas-de.json';
 import frJson from '../data/milongas-fr.json';
 import hoyJson from '../data/hoy-milongas.json';
 import itJson from '../data/milongas-it.json';
@@ -20,7 +19,6 @@ type SourceFile = {
 };
 
 const hoy = (hoyJson as unknown as HoyData).items ?? [];
-const de = (deJson as unknown as SourceFile).items ?? [];
 const se = (seJson as unknown as SourceFile).items ?? [];
 const ch = (chJson as unknown as SourceFile).items ?? [];
 const no = (noJson as unknown as SourceFile).items ?? [];
@@ -62,7 +60,6 @@ function normalize(item: Milonga, fallbackSource: string): Milonga {
 /** Every milonga listing on the site, from all sources, keyed by country. */
 export const MILONGAS: Milonga[] = [
   ...hoy.map((item) => normalize(item, 'hoymilonga')),
-  ...de.map((item) => normalize(item, 'tangocalendar')),
   ...se.map((item) => normalize(item, 'sweden')),
   ...ch.map((item) => normalize(item, 'milongasch')),
   ...no.map((item) => normalize(item, 'oslo')),
@@ -78,7 +75,6 @@ export const MILONGAS: Milonga[] = [
 
 const SOURCE_FILES = [
   hoyJson,
-  deJson,
   seJson,
   chJson,
   noJson,

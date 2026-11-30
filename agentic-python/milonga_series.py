@@ -3,8 +3,7 @@
 Every source gives us a list of dated instances; the site lists weekly series
 (day + time), so we group instances into series and classify the cadence.
 
-Used by ingest_sweden.py and ingest_milongas_ch.py. ingest_tango_de.py keeps
-its own older copy of the same logic.
+Used by ingest_sweden.py and ingest_milongas_ch.py.
 """
 
 from __future__ import annotations

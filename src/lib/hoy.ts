@@ -104,7 +104,6 @@ export function resolveCountry(value: string): string {
 /** Listing sources shown in the footer / detail panel. */
 export const MILONGA_SOURCES: Record<string, string> = {
   hoymilonga: 'Hoy Milonga',
-  tangocalendar: 'tango-calendar.de',
   sweden: 'tangokalendern.se',
   milongasch: 'milongas.ch',
   oslo: 'tango.oslo.no',

@@ -202,7 +202,6 @@ export const ui = {
     aboutFeed: 'RSS feed',
     aboutTangocat: 'world festival and marathon calendar',
     aboutHoy: 'milonga and class listings',
-    aboutTangoCalendar: 'milongas in Frankfurt, Heidelberg, Munich and Karlsruhe',
     aboutSweden: 'milongas and practicas across Sweden',
     aboutSwitzerland: 'milongas and practicas in Suisse romande',
     aboutOslo: 'milongas, practicas and classes in Oslo',

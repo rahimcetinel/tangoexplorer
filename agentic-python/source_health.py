@@ -89,8 +89,6 @@ SOURCES: list[dict] = [
         "marker": "milonga",
         "timeout": 30,
     },
-    # tango-calendar.de: ingest durduruldu (2026-11-26, izin bekleniyor); veri
-    # dondurulmuş olduğu için tazelik kontrolü ve /kalender.ics probu da kapalı.
     {
         "key": "sweden",
         "label": "tangokalendern.se",
