@@ -76,11 +76,19 @@ test('sitemap lists public pages and skips internal routes', async ({ request })
 test('search index and month fragments match the board contract', async ({ request }) => {
   const index = await request.get('/search-index.json');
   expect(index.ok()).toBeTruthy();
-  const items = (await index.json()) as { s: string; t: string; m: string; k: string; c: string }[];
+  const items = (await index.json()) as { s: string; t: string; m: string; k: string; c: string; st?: string }[];
   expect(items.length).toBeGreaterThan(10);
   expect(items.every((item) => item.s && item.t && item.m && item.c)).toBeTruthy();
 
-  const month = items[0]!.m;
+  // The index also lists events that are already running (a festival that
+  // started last week), but month fragments exist only for board months, and
+  // the board shows events that have not started yet. At month-end the first
+  // index item can sit in a month with no fragment, so pick an item starting
+  // after tomorrow (margin for the gap between build and test run).
+  const tomorrow = new Date(Date.now() + 86_400_000).toISOString().slice(0, 10);
+  const upcoming = items.find((item) => item.st && item.st > tomorrow);
+  expect(upcoming).toBeTruthy();
+  const month = upcoming!.m;
   const fragment = await request.get(`/fragments/${month}`);
   expect(fragment.ok()).toBeTruthy();
   const html = await fragment.text();

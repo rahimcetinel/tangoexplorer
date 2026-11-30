@@ -148,6 +148,16 @@ def main() -> int:
         return 1
     links = post_links(archive)[: args.limit]
     print(f"posts: {len(links)}")
+    if not links:
+        # From GitHub runners the archive comes back as a short page with no
+        # post links (~11 kB vs ~250 kB from a home connection). Log what we
+        # got so the cause is visible, and keep the last good file instead of
+        # publishing an empty Romania.
+        title = re.search(r"(?is)<title[^>]*>(.*?)</title>", archive)
+        print(f"WARN archive has no post links: {len(archive)} bytes, title={text(title.group(1)) if title else '-'!r}")
+        print(f"WARN head: {text(archive)[:200]!r}")
+        print("keeping the previous src/data/milongas-ro.json")
+        return 1
 
     today = date.today()
     stats = Counter()
@@ -235,7 +245,9 @@ def main() -> int:
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     (OUT_DIR / "romania.json").write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
-    if args.publish:
+    if args.publish and not items:
+        print("no series: keeping the previous src/data/milongas-ro.json")
+    elif args.publish:
         DATA_PATH.parent.mkdir(parents=True, exist_ok=True)
         DATA_PATH.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         print(f"wrote {DATA_PATH.relative_to(ROOT)} ({len(items)} milongas)")
