@@ -18,6 +18,9 @@ country: "United States"
 city: "Irvine"
 eventStart: 2027-04-01
 eventEnd: 2027-04-04
+image: "/events/tangocat-socal-tango-championship-festival.jpg"
+imageCredit: "Tangoverse"
+imageSourceUrl: https://tangoverse.net/events/southern-california-tango-championship-festival-2027-f97eda
 ---
 
 SoCal Tango Championship & Festival is listed (April 1-4, 2027) in United States, Irvine. This is a date and place summary, not a copy of the source programme.
