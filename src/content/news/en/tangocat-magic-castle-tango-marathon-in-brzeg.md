@@ -21,6 +21,8 @@ eventEnd: 2027-05-30
 image: "/events/tangocat-magic-castle-tango-marathon-in-brzeg.jpg"
 imageCredit: "Event image (tangocat.net)"
 imageSourceUrl: https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=1098729316376498
+edition: 8
+registrationStart: 2026-12-01
 ---
 
 Magic Castle Tango Marathon in Brzeg is listed (May 27-30, 2027) in Poland, Brzeg. This is a date and place summary, not a copy of the source programme.
