@@ -6,8 +6,7 @@ out/link-check.json; exits non-zero only with --strict.
 
 With --write it also maintains `src/data/link-health.json`, the site's only
 memory of a dead link. `news.ts` retires a card once its source has been
-404/410 for `SOURCE_GONE_AFTER_H` (72 h — twelve six-hourly runs, or three days
-with slack), so the file must remember *when* the failure started, not only
+404/410 for `SOURCE_GONE_AFTER_H` (72 h — three daily runs), so the file must remember *when* the failure started, not only
 whether it is still there: a publisher moving a page for an afternoon, or a bot
 wall aimed at the GitHub runner, must not delete an event.
 

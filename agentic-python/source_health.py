@@ -17,7 +17,7 @@ instead of the exit codes:
   `generatedAt` — several ingestors (hoy-milonga) rewrite the file, timestamp and
   all, even when every fetch failed, so the file's own age can lie. `lastOkAt`
   only advances when the data is fresh *and* non-empty. Past
-  `max_age_h + 48 h` the row becomes FAIL-EXT: ~3.2 days for the six-hourly
+  `max_age_h + 48 h` the row becomes FAIL-EXT: ~4 days for the daily
   feeds, ~10 days for the weekly ones. A fixed three-day rule would fire on the
   weekly sources while they are perfectly healthy;
 * the Instagram report must be fresh and error-free (while `INSTAGRAM_INGEST=off`
@@ -72,19 +72,28 @@ UA = (
 )
 
 # Ek tolerans: kaynak çöktüğünde veri bir kez daha tazelenebilsin diye kadansın
-# üstüne eklenir. 6 saatlik kaynaklarda ~3 gün, haftalıklarda ~10 gün eder.
+# üstüne eklenir. Günlük kaynaklarda ~4 gün, haftalıklarda ~10 gün eder.
 EXTERNAL_GRACE_H = 48
+
+# Update site günde bir koşar (04:00 UTC). 50 saat, GitHub'ın zamanlama
+# gecikmesini ve tek bir kaçan/başarısız koşuyu tolere eder; iki gün üst üste
+# tazelenmeyen kaynak FAIL olur.
+DAILY_MAX_AGE_H = 50
+
+# Defter (`source-freshness.json`) her günlük koşuda yazılır; bundan eskiyse
+# `source-watch` "hat durmuş olabilir" der.
+LEDGER_STALE_H = 30
 
 # file: source JSON written by the ingestors (None = probe-only source)
 # min_items: roughly 55–65% of today's count, so normal churn does not trip it
-# max_age_h: 30 h for six-hourly sources, 8 days for the ones with --max-age-days
+# max_age_h: DAILY_MAX_AGE_H for daily sources, 8 days for the ones with --max-age-days
 SOURCES: list[dict] = [
     {
         "key": "hoymilonga",
         "label": "Hoy Milonga",
         "file": "hoy-milongas.json",
         "min_items": 250,
-        "max_age_h": 30,
+        "max_age_h": DAILY_MAX_AGE_H,
         "url": "https://www.hoy-milonga.com/",
         "marker": "milonga",
         "timeout": 30,
@@ -94,7 +103,7 @@ SOURCES: list[dict] = [
         "label": "tangokalendern.se",
         "file": "milongas-se.json",
         "min_items": 18,
-        "max_age_h": 30,
+        "max_age_h": DAILY_MAX_AGE_H,
         "url": "https://tangokalendern.se/",
         "marker": "milonga",
         "timeout": 30,
@@ -104,7 +113,7 @@ SOURCES: list[dict] = [
         "label": "milongas.ch",
         "file": "milongas-ch.json",
         "min_items": 10,
-        "max_age_h": 30,
+        "max_age_h": DAILY_MAX_AGE_H,
         "url": "https://milongas.ch/",
         "marker": "milonga",
         "timeout": 30,
@@ -114,7 +123,7 @@ SOURCES: list[dict] = [
         "label": "tango.oslo.no",
         "file": "milongas-no.json",
         "min_items": 5,
-        "max_age_h": 30,
+        "max_age_h": DAILY_MAX_AGE_H,
         "url": "https://tango.oslo.no/kalender.ics",
         "marker": "BEGIN:VCALENDAR",
         "timeout": 30,
@@ -124,7 +133,7 @@ SOURCES: list[dict] = [
         "label": "tango-wien.at",
         "file": "milongas-at.json",
         "min_items": 12,
-        "max_age_h": 30,
+        "max_age_h": DAILY_MAX_AGE_H,
         "url": "https://tango-wien.at/kalender",
         "marker": "milonga",
         "timeout": 30,
@@ -164,7 +173,7 @@ SOURCES: list[dict] = [
         "label": "tango-argentin.fr",
         "file": "milongas-fr.json",
         "min_items": 20,
-        "max_age_h": 30,
+        "max_age_h": DAILY_MAX_AGE_H,
         "url": "https://www.tango-argentin.fr/paris",
         "marker": "Milonga",
         "timeout": 40,
@@ -174,7 +183,7 @@ SOURCES: list[dict] = [
         "label": "tango-prague.info",
         "file": "milongas-cz.json",
         "min_items": 5,
-        "max_age_h": 30,
+        "max_age_h": DAILY_MAX_AGE_H,
         "url": "https://calendar.google.com/calendar/ical/info%40tango-prague.info/public/basic.ics",
         "marker": "BEGIN:VCALENDAR",
         "timeout": 60,
@@ -184,7 +193,7 @@ SOURCES: list[dict] = [
         "label": "milongi.krakow.pl",
         "file": "milongas-pl.json",
         "min_items": 6,
-        "max_age_h": 30,
+        "max_age_h": DAILY_MAX_AGE_H,
         "url": "https://milongi.krakow.pl/kalendarz",
         "marker": "calendar-event",
         "timeout": 40,
@@ -194,7 +203,7 @@ SOURCES: list[dict] = [
         "label": "Milonga.ro",
         "file": "milongas-ro.json",
         "min_items": 3,
-        "max_age_h": 30,
+        "max_age_h": DAILY_MAX_AGE_H,
         "url": "https://milonga.ro/",
         "marker": "milonga",
         "timeout": 120,
@@ -344,7 +353,7 @@ def read_state() -> dict:
 
     The ledger is written by the full run and committed by `update.yml`. Its
     absence simply means "no history yet": every source starts in WARN, nothing
-    turns red on the first run, and the next six-hourly run fills it in.
+    turns red on the first run, and the next daily run fills it in.
     """
     if not STATE_PATH.exists():
         return {"generatedAt": "", "sources": {}}
@@ -365,7 +374,7 @@ def stale_limit(source: dict) -> int:
     dead while they are fine. The tolerance is the source's own cadence plus
     `EXTERNAL_GRACE_H`.
     """
-    return source.get("max_age_h", 30) + source.get("grace_h", EXTERNAL_GRACE_H)
+    return source.get("max_age_h", DAILY_MAX_AGE_H) + source.get("grace_h", EXTERNAL_GRACE_H)
 
 
 def last_ok_hours(state_row: dict, data: dict) -> float | None:
@@ -435,7 +444,7 @@ def from_state_rows(state: dict) -> list[dict]:
             verdict, detail = "WARN", "durum dosyasında kayıt yok"
         elif hours > limit:
             verdict, detail = "FAIL-EXT", f"{hours / 24:.1f} gündür taze veri yok (tolerans {limit} sa)"
-        elif hours > source.get("max_age_h", 30):
+        elif hours > source.get("max_age_h", DAILY_MAX_AGE_H):
             verdict, detail = "WARN", f"son iyi veri {hours:.0f} sa önce (tolerans {limit} sa)"
         else:
             verdict, detail = "OK", f"son iyi veri {hours:.0f} sa önce"
@@ -560,14 +569,14 @@ def main() -> int:
         )
     else:
         # A ledger nobody refreshes is evidence about *us*, not about the
-        # sources: if the six-hourly pipeline stopped, every clock here is stale
+        # sources: if the daily pipeline stopped, every clock here is stale
         # too. Say that before the table, so the first thing read is the cause.
         ledger_note = ""
         ledger_age = age_hours(state.get("generatedAt", "") or "") if args.from_state else None
         if args.from_state:
             if ledger_age is None:
                 ledger_note = "> Durum dosyası yok: `Update site` en az bir kez başarıyla koşunca oluşur."
-            elif ledger_age > 12:
+            elif ledger_age > LEDGER_STALE_H:
                 ledger_note = (
                     f"> Durum dosyası {ledger_age:.0f} saattir güncellenmiyor — `Update site` hattı durmuş olabilir; "
                     "aşağıdaki yaşlar kaynağı değil hattı anlatır."
@@ -598,7 +607,7 @@ def main() -> int:
         if not actionable and not external:
             print(f"Tüm kaynaklar sağlıklı ({len(rows)} kontrol).")
 
-        if args.from_state and ledger_age is not None and ledger_age > 12:
+        if args.from_state and ledger_age is not None and ledger_age > LEDGER_STALE_H:
             print(f"::warning title=Source freshness stale::src/data/source-freshness.json {ledger_age:.0f} saattir güncellenmiyor.")
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)

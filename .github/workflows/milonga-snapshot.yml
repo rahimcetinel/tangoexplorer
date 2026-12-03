@@ -2,7 +2,7 @@ name: Refresh milonga data
 
 on:
   schedule:
-    # 03:15 UTC daily, between the six-hourly site updates.
+    # 03:15 UTC daily, before the daily site update at 04:00.
     - cron: "15 3 * * *"
   workflow_dispatch:
 

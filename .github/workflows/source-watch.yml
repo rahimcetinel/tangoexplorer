@@ -2,20 +2,20 @@ name: Source watch
 
 # Üçüncü taraf kaynaklarının "süreklilik" denetimi. `Update site` bu işi bilerek
 # yapmıyor: orada kırmızı "bizde bir şey bozuk" demek. Bir kaynak kendi
-# kadansını 48 saatten fazla aşacak kadar taze veri vermediyse (6 saatlik
-# kaynaklarda ~3 gün, haftalıklarda ~10 gün) bu hat kırmızıya döner; yayın hattı
+# kadansını 48 saatten fazla aşacak kadar taze veri vermediyse (günlük
+# kaynaklarda ~4 gün, haftalıklarda ~10 gün) bu hat kırmızıya döner; yayın hattı
 # yeşil kalır. Tek seferlik bir kesinti hiçbir yerde kırmızı üretmez.
 #
 # `--from-state`: ağa hiç çıkmaz. `update.yml` her koşuda
 # `src/data/source-freshness.json` dosyasını commit'ler, burası onu okur. Böylece
 # ne rate limit, ne Cloudflare'in GitHub runner IP'sine bakan bot duvarı, ne de
-# on beş siteye günlük gereksiz istek var. Dosya 12 saatten eskiyse hattın
+# on beş siteye günlük gereksiz istek var. Dosya 30 saatten eskiyse hattın
 # kendisi durmuş demektir; adım bunu uyarı olarak yazar.
 
 on:
   schedule:
-    # 05:23 UTC: altı saatlik güncellemelerin (:00) arasına düşsün ve GitHub'ın
-    # yoğun saatlerde :00 koşularını atlamasından etkilenmesin.
+    # 05:23 UTC: 04:00'teki günlük güncellemeden sonra defter taze olsun ve
+    # GitHub'ın yoğun saatlerde :00 koşularını atlamasından etkilenmesin.
     - cron: "23 5 * * *"
   workflow_dispatch:
 

@@ -27,8 +27,8 @@ Sadece veri gerçekten iyiyse ilerler.
 | 200 ama marker yok | — | **FAIL** (uç nokta tanınmıyor) | `Update site` |
 | sağlam | `max_age_h` aşıldı / `min_items` altı | **FAIL** (ingest bozuk) | `Update site` |
 
-Tolerans sabit üç gün değil, **kadans + 48 saat**: altı saatlik kaynaklarda
-~3.2 gün, haftalıklarda (`max_age_h = 8 gün`) ~10 gün. Sabit 72 saat haftalık
+Tolerans sabit üç gün değil, **kadans + 48 saat**: günlük kaynaklarda
+(`DAILY_MAX_AGE_H = 50`) ~4 gün, haftalıklarda (`max_age_h = 8 gün`) ~10 gün. Sabit 72 saat haftalık
 kaynakları normal çalışırken "ölü" gösterirdi. Kaynak başına ayar: `SOURCES`
 tablosundaki `grace_h` (varsayılan `EXTERNAL_GRACE_H = 48`).
 
@@ -42,7 +42,7 @@ Kırmızının yeri ikiye ayrıldı:
   Cloudflare'in GitHub runner IP'sine bakan bot duvarı sonucu çarpıtmaz.
 
 Defter ilk kez yoksa her satır WARN'dır: ilk koşu kimseyi kırmızıya çevirmez, bir
-sonraki altı saatlik koşu defteri doldurur. Defter 12 saatten eskiyse
+sonraki günlük koşu defteri doldurur. Defter 30 saatten eskiyse
 `source-watch` "hat durmuş olabilir" uyarısı yazar — o saatler artık kaynağı
 değil hattı anlatır.
 

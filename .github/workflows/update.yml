@@ -6,7 +6,10 @@ name: Update site
 # kullanın; push zaten Deploy'u tetikler.
 on:
   schedule:
-    - cron: "0 */6 * * *"
+    # Günde bir kez, 04:00 UTC (TR 07:00): 03:15'teki Hoy anlık görüntüsünden
+    # sonra. 2026-12-03'e kadar 6 saatte birdi; kaynaklara ve canlı siteye giden
+    # otomatik trafiği azaltmak için günlüğe indirildi.
+    - cron: "0 4 * * *"
   workflow_dispatch:
     inputs:
       checks:
