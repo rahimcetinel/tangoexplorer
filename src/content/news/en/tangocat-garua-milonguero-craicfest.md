@@ -18,6 +18,11 @@ country: "Ireland"
 city: "Kildare"
 eventStart: 2027-06-24
 eventEnd: 2027-06-28
+edition: 5
+registrationStart: 2026-12-10
+image: "/events/tangocat-garua-milonguero-craicfest.jpg"
+imageCredit: "TMD"
+imageSourceUrl: https://www.tangomarathons.com/events/2027-garua-milonguero-craicfest-edition-5/
 ---
 
 Garúa - Milonguero Craícfest is listed (June 24-28, 2027) in Ireland, Kildare. This is a date and place summary, not a copy of the source programme.
