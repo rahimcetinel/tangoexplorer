@@ -18,7 +18,7 @@ kinds:
 format: etkinlik
 sourceKey: tmd
 edition: 11
-registrationStart: 2026-12-15
+registrationStart: 2026-12-11
 country: "France"
 city: "Carry-le-Rouet /// MARSEILLE"
 eventStart: 2027-03-26

@@ -21,6 +21,8 @@ eventEnd: 2027-08-22
 image: "/events/tangocat-artetango.jpg"
 imageCredit: "Event image (tangocat.net)"
 imageSourceUrl: https://artetango-festival.com/wp-content/uploads/2025/12/cropped-mini-32x32.jpg
+edition: 20
+registrationStart: 2027-03-01
 ---
 
 Artetango is listed (August 19-22, 2027) in France, Albi. This is a date and place summary, not a copy of the source programme.
