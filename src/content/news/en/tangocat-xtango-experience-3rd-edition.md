@@ -18,6 +18,9 @@ country: "İtalya"
 city: "Turin"
 eventStart: 2027-04-30
 eventEnd: 2027-05-02
+image: "/events/tangocat-xtango-experience-3rd-edition.jpg"
+imageCredit: "Event image (tangocat.net)"
+imageSourceUrl: https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=1173377032118901
 ---
 
 XTANGO Experience - 3rd edition is listed (April 30 - May 2, 2027) in Italy, Turin. This is a date and place summary, not a copy of the source programme.
