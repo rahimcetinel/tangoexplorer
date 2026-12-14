@@ -21,6 +21,8 @@ eventEnd: 2027-03-21
 image: "/events/tangocat-tangofestival-rhein-ruhr.jpg"
 imageCredit: "Event image (tangocat.net)"
 imageSourceUrl: https://static.wixstatic.com/media/b271c1_6c8909311788405ab583e5d4006014c0~mv2.png
+edition: 5
+registrationStart: 2026-10-20
 ---
 
 Tangofestival Rhein-Ruhr is listed (March 19-21, 2027) in Germany, Witten. This is a date and place summary, not a copy of the source programme.

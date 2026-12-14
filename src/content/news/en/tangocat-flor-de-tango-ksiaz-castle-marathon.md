@@ -21,6 +21,7 @@ eventEnd: 2027-05-23
 image: "/events/tangocat-flor-de-tango-ksiaz-castle-marathon.jpg"
 imageCredit: "Event image (tangocat.net)"
 imageSourceUrl: https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=1583691956890704
+registrationStart: 2026-12-31
 ---
 
 Flor de Tango - Książ Castle Marathon is listed (May 21-23, 2027) in Poland, Książ. This is a date and place summary, not a copy of the source programme.

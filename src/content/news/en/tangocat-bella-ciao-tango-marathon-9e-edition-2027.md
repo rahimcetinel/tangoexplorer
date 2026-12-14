@@ -21,6 +21,7 @@ eventEnd: 2027-03-07
 image: "/events/tangocat-bella-ciao-tango-marathon-9e-edition-2027.jpg"
 imageCredit: "Event image (tangocat.net)"
 imageSourceUrl: http://www.bellaciaotangoevents.com/assets/poster-main.png
+registrationStart: 2026-10-07
 ---
 
 Bella Ciao Tango Marathon — 9e édition 2027 is listed (March 5-7, 2027) in France, Tours. This is a date and place summary, not a copy of the source programme.
