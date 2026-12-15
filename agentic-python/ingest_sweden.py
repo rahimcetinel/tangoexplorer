@@ -2,8 +2,9 @@
 
 The site publishes one JSON-LD ItemList (`#tk-event-list-jsonld`) on its home
 page with every upcoming occurrence, already carrying local times with an
-offset, the venue and the organiser. The first word of each description is the
-category ("Milonga på …", "Praktika på …"), which matches the API's `type`.
+offset, the venue and the organiser. The category is not in there: since
+2026-12-13 `description` is the organiser's free text, so the type comes from
+`/api/events`, joined on event name + start instant.
 
 Writes src/data/milongas-se.json.
 
@@ -30,9 +31,10 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT_DIR = Path(__file__).resolve().parent / "out"
 DATA_PATH = ROOT / "src" / "data" / "milongas-se.json"
 PAGE = "https://tangokalendern.se/"
+API = "https://tangokalendern.se/api/events"
 UA = "TangoNews/0.1 (+https://tangoexplorer.com)"
 
-TYPE_WORDS = {
+API_TYPES = {
     "milonga": "milonga",
     "praktika": "practica",
     "praktilonga": "practica",
@@ -40,9 +42,16 @@ TYPE_WORDS = {
 
 
 def fetch(url: str, timeout: int = 45) -> str:
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html"})
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return resp.read().decode("utf-8", "replace")
+
+
+def event_key(name: str, start: str) -> tuple[str, float]:
+    """Same event in both feeds: JSON-LD has local time + offset, the API UTC."""
+    # The API prints seven fractional digits; drop them, only the minute matters.
+    moment = datetime.fromisoformat(re.sub(r"\.\d+", "", start))
+    return name.strip(), moment.timestamp()
 
 
 def main() -> int:
@@ -59,16 +68,11 @@ def main() -> int:
         return 1
     events = [entry["item"] for entry in json.loads(match.group(1))["itemListElement"]]
     print(f"json-ld events: {len(events)}")
+    api_types = {event_key(row["name"], row["start"]): row["type"] for row in json.loads(fetch(API))}
 
     stats = Counter()
     occurrences: list[dict] = []
     for event in events:
-        description = (event.get("description") or "").strip()
-        category = description.split(" ")[0].lower() if description else ""
-        etype = TYPE_WORDS.get(category)
-        if not etype:
-            stats[f"skip-{category or 'unknown'}"] += 1
-            continue
         start_raw = event.get("startDate") or ""
         if not re.match(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}", start_raw):
             stats["skip-bad-date"] += 1
@@ -77,6 +81,11 @@ def main() -> int:
             start = datetime.fromisoformat(start_raw)
         except ValueError:
             stats["skip-bad-date"] += 1
+            continue
+        category = api_types.get(event_key(event.get("name") or "", start_raw), "unmatched")
+        etype = API_TYPES.get(category)
+        if not etype:
+            stats[f"skip-{category}"] += 1
             continue
 
         location = event.get("location") or {}
