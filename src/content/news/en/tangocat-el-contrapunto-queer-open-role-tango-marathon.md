@@ -21,6 +21,7 @@ eventEnd: 2027-05-23
 image: "/events/tangocat-el-contrapunto-queer-open-role-tango-marathon.jpg"
 imageCredit: "Event image (tangocat.net)"
 imageSourceUrl: https://www.contrapunto-tango.de/wp-content/uploads/2023/04/logo-mond-klein-transparent-909x1024.png
+registrationStart: 2027-01-01
 ---
 
 El Contrapunto – Queer & Open Role Tango Marathon is listed (May 20-23, 2027) in Germany, Berlin. This is a date and place summary, not a copy of the source programme.
