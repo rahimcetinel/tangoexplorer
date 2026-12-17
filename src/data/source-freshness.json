@@ -1,74 +1,74 @@
 {
-  "generatedAt": "2026-12-16T15:14:59+00:00",
+  "generatedAt": "2026-12-17T11:04:22+00:00",
   "sources": {
     "hoymilonga": {
-      "lastOkAt": "2026-12-16T15:04:16.793556+00:00",
+      "lastOkAt": "2026-12-17T10:46:28.420852+00:00",
       "verdict": "OK",
-      "items": 408
+      "items": 407
     },
     "sweden": {
-      "lastOkAt": "2026-12-16T15:04:22.062880+00:00",
+      "lastOkAt": "2026-12-17T10:46:35.789316+00:00",
       "verdict": "OK",
       "items": 39
     },
     "milongasch": {
       "lastOkAt": "2026-12-16T15:04:30.017457+00:00",
-      "verdict": "OK",
-      "items": 14
+      "verdict": "WARN",
+      "items": 17
     },
     "oslo": {
-      "lastOkAt": "2026-12-16T15:04:30.601739+00:00",
+      "lastOkAt": "2026-12-17T10:47:37.225490+00:00",
       "verdict": "OK",
       "items": 9
     },
     "vienna": {
-      "lastOkAt": "2026-12-16T15:04:39.640774+00:00",
+      "lastOkAt": "2026-12-17T10:47:45.661616+00:00",
       "verdict": "OK",
       "items": 16
     },
     "italy": {
-      "lastOkAt": "2026-12-16T15:05:05.543495+00:00",
+      "lastOkAt": "2026-12-17T10:48:08.145776+00:00",
       "verdict": "OK",
-      "items": 47
+      "items": 50
     },
     "london": {
       "lastOkAt": "2026-12-16T15:05:14.668799+00:00",
-      "verdict": "OK",
-      "items": 34
+      "verdict": "WARN",
+      "items": 39
     },
     "netherlands": {
       "lastOkAt": "2026-12-16T15:05:57.735656+00:00",
-      "verdict": "OK",
-      "items": 39
+      "verdict": "WARN",
+      "items": 42
     },
     "tangoargentin": {
-      "lastOkAt": "2026-12-16T15:06:00.716623+00:00",
+      "lastOkAt": "2026-12-17T10:50:12.313935+00:00",
       "verdict": "OK",
       "items": 35
     },
     "tangoprague": {
-      "lastOkAt": "2026-12-16T15:06:14.096089+00:00",
+      "lastOkAt": "2026-12-17T10:50:21.997128+00:00",
       "verdict": "OK",
       "items": 7
     },
     "krakow": {
-      "lastOkAt": "2026-12-16T15:06:16.287347+00:00",
+      "lastOkAt": "2026-12-17T10:50:24.184384+00:00",
       "verdict": "OK",
       "items": 9
     },
     "milongaro": {
       "lastOkAt": "2026-12-16T15:06:32.436473+00:00",
-      "verdict": "OK",
+      "verdict": "FAIL",
       "items": 4
     },
     "tangocat": {
-      "lastOkAt": "2026-12-16T15:14:59+00:00",
+      "lastOkAt": "2026-12-17T11:04:22+00:00",
       "verdict": "OK",
       "items": null
     },
     "tmd": {
       "lastOkAt": "2026-12-16T15:14:59+00:00",
-      "verdict": "OK",
+      "verdict": "WARN",
       "items": null
     }
   }
