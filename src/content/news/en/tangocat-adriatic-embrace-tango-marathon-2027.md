@@ -21,6 +21,8 @@ eventEnd: 2027-04-25
 image: "/events/tangocat-adriatic-embrace-tango-marathon-2027.jpg"
 imageCredit: "Event image (tangocat.net)"
 imageSourceUrl: https://adriaticembrace.com/media/M455N_Nt0Zdq.jpg
+edition: 1
+registrationStart: 2026-12-10
 ---
 
 Adriatic Embrace Tango Marathon 2027 is listed (April 23-25, 2027) in Montenegro, Tivat. This is a date and place summary, not a copy of the source programme.
