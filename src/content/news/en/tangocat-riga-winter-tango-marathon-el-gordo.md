@@ -21,6 +21,8 @@ eventEnd: 2027-03-01
 image: "/events/tangocat-riga-winter-tango-marathon-el-gordo.jpg"
 imageCredit: "Event image (tangocat.net)"
 imageSourceUrl: https://argtango.eu/wp-content/uploads/2015/02/Background-sliced2.png
+edition: 9
+registrationStart: 2026-12-22
 ---
 
 Riga Winter Tango Marathon El Gordo is listed (February 25 - March 1, 2027) in Latvia, Riga. This is a date and place summary, not a copy of the source programme.
