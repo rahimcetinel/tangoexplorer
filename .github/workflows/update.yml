@@ -128,6 +128,25 @@ jobs:
           # `<Picture>` fallback'i için); frontmatter referanslarını da günceller.
           node agentic-python/normalize-event-images.mjs || true
 
+      # Çekilen milonga verisi commit edilmezse, sonraki push'un "Deploy" koşusu
+      # siteyi repodaki eski dosyalara döndürür. Kaynak boş döndüyse script'ler
+      # dosyayı boş listeyle ezer; o durumda son iyi sürüm geri alınır.
+      - name: Persist milonga data
+        run: |
+          for file in src/data/*milongas*.json; do
+            if ! jq -e '(.items | length) > 0' "$file" > /dev/null 2>&1; then
+              echo "::warning title=Empty milonga source::$file boş geldi, son iyi sürüm korunuyor."
+              git checkout -- "$file"
+            fi
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/*milongas*.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: refresh milonga sources [skip ci]"
+            git push
+          fi
+
       - name: Audit data quality
         if: always()
         run: python agentic-python/audit_data.py | tee -a "$GITHUB_STEP_SUMMARY"
