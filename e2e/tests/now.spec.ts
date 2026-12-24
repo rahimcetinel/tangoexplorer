@@ -8,7 +8,38 @@ test('happening now scopes the page to the chosen city', async ({ page }) => {
 
   await page.goto('/now?city=K%C3%B6ln');
   await expect(page.locator('[data-now-status]')).toContainText('Köln');
+
+  // Pick a city that really has a milonga today: Köln had none on 2026-12-24.
+  const target = await page.evaluate(() => {
+    const all = JSON.parse(
+      document.querySelector('[data-now-all-milongas]')?.textContent ?? '[]',
+    ) as { c: string; days: string[]; nx?: string }[];
+    const today = new Date().toLocaleDateString('en-US', { weekday: 'long' }).toLowerCase();
+    return all.find((item) => item.c && item.days.includes(today) && !item.nx)?.c ?? null;
+  });
+  expect(target, 'no milonga listed anywhere today').not.toBeNull();
+  await page.goto(`/now?city=${encodeURIComponent(target!)}`);
   await expect(page.locator('.app-now-section').nth(1).locator('.app-now-item-title').first()).toBeVisible();
+});
+
+test('a milonga whose next date is later is not listed today', async ({ page }) => {
+  await page.goto('/now');
+  const skipped = await page.evaluate(() => {
+    const all = JSON.parse(
+      document.querySelector('[data-now-all-milongas]')?.textContent ?? '[]',
+    ) as { n: string; c: string; v: string; days: string[]; nx?: string }[];
+    const now = new Date();
+    const day = now.toLocaleDateString('en-US', { weekday: 'long' }).toLowerCase();
+    const iso = now.toLocaleDateString('en-CA');
+    return all.find((item) => item.c && item.v && item.days.includes(day) && item.nx && item.nx > iso) ?? null;
+  });
+  test.skip(!skipped, 'no milonga skips today');
+
+  await page.goto(`/now?city=${encodeURIComponent(skipped!.c)}`);
+  await expect(page.locator('.app-now-section')).toHaveCount(2);
+  await expect(
+    page.locator('.app-now-item', { hasText: skipped!.n }).filter({ hasText: skipped!.v }),
+  ).toHaveCount(0);
 });
 
 test('the place field is a plain search box that also accepts a country', async ({ page }) => {

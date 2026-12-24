@@ -26,6 +26,7 @@ test('milonga JSON is public and the page opens on a country', async ({ page, re
   };
   expect(data.items.length).toBeGreaterThan(0);
   expect(data.items.every((item) => item.id && item.region && item.name)).toBeTruthy();
+  expect(data.items.every((item) => item.days.length > 0), 'one-off milongas are not listed').toBeTruthy();
   expect(data.items.every((item) => item.type === 'milonga' || item.type === 'practica')).toBeTruthy();
 
   await page.goto('/milongas');

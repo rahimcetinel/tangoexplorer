@@ -41,6 +41,8 @@ EPOCH = date(2000, 1, 1)
 # appear too. German ones join the German bucket; Belgian ones are dropped
 # because we have no Belgian country yet and mislabelling them is worse.
 GERMAN_CITIES = {"aken", "keulen", "dusseldorf", "duisburg", "kleve"}
+# The agenda uses Dutch names; the site matches cities by their local name.
+LOCAL_NAMES = {"aken": "Aachen", "keulen": "Köln", "dusseldorf": "Düsseldorf"}
 BELGIAN_CITIES = {"antwerpen", "gent", "hasselt", "turnhout", "luik", "brussel", "brugge", "mechelen"}
 SKIP_CITIES = {"online", ""}
 
@@ -187,6 +189,7 @@ def main() -> int:
         if key in SKIP_CITIES or key in BELGIAN_CITIES or "(b)" in low or "(be)" in low:
             continue
         if key in GERMAN_CITIES or "(d)" in low:
+            row["city"] = LOCAL_NAMES.get(key, row["city"])
             german.append(row)
         else:
             dutch.append(row)

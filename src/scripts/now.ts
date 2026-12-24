@@ -197,7 +197,12 @@ export function initNow(): void {
 
     const daySet = new Set(window.days);
     const localMilongas = allMilongas
-      .filter((item) => (matchPlace(item.c) || matchCountry(item.co)) && item.days.some((day) => daySet.has(day)))
+      .filter(
+        (item) =>
+          (matchPlace(item.c) || matchCountry(item.co)) &&
+          item.days.some((day) => daySet.has(day)) &&
+          !(item.nx && item.nx > window.end),
+      )
       .sort((a, b) => (a.s || '99').localeCompare(b.s || '99') || a.n.localeCompare(b.n));
 
     const nearbyCount = coordList.filter(

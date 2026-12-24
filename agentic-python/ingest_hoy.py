@@ -158,6 +158,10 @@ def normalize(event: dict, region: str, country: str, metro: str = "") -> dict |
     if not name:
         return None
     days = [day for day in clean(event.get("daysOfTheWeek")).lower().split(",") if day in DAYS]
+    # One-off parties carry a date but no weekday. The site lists regular
+    # milongas only, so they are left out.
+    if not days:
+        return None
     genre = clean(event.get("genre")).lower()
     etype = genre if genre in {"milonga", "practica"} else clean(event.get("eventType")).lower()
     if etype not in {"milonga", "practica"}:

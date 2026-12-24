@@ -3,6 +3,7 @@ import { newsSlug } from './news';
 import type { Milonga } from './hoy';
 import { formatEventRange } from './timeline';
 import { todaySlug } from './milonga-html';
+import { nextDateForDays } from './milongas';
 import { kindLabels } from './i18n';
 
 export type NowEvent = {
@@ -43,6 +44,8 @@ export type NowAllMilonga = {
   c: string;
   co: string;
   days: string[];
+  /** Next date, only when the source skips the usual weekday (holiday break, off week). */
+  nx?: string;
   s: string;
   e: string;
   v: string;
@@ -59,6 +62,10 @@ export type NowData = {
   allEvents: NowAllEvent[];
   allMilongas: NowAllMilonga[];
 };
+
+function skippedUntil(item: Milonga, now: Date): string | undefined {
+  return item.next && item.next > nextDateForDays(item.days, now) ? item.next : undefined;
+}
 
 function dayStart(value: Date): number {
   return Date.UTC(value.getUTCFullYear(), value.getUTCMonth(), value.getUTCDate());
@@ -84,7 +91,7 @@ export function buildNowData(posts: NewsEntry[], milongas: Milonga[], now: Date 
 
   const tonight = todaySlug(now);
   const tonightMilongas = milongas
-    .filter((item) => item.days.includes(tonight))
+    .filter((item) => item.days.includes(tonight) && !skippedUntil(item, now))
     .map((item) => ({
       n: item.name,
       c: item.city,
@@ -148,6 +155,7 @@ export function buildNowData(posts: NewsEntry[], milongas: Milonga[], now: Date 
     c: item.city,
     co: item.country,
     days: item.days,
+    nx: skippedUntil(item, now),
     s: item.start,
     e: item.end,
     v: item.venue,
