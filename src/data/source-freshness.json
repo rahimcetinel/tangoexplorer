@@ -1,74 +1,74 @@
 {
-  "generatedAt": "2026-12-23T11:19:12+00:00",
+  "generatedAt": "2026-12-24T11:19:28+00:00",
   "sources": {
     "hoymilonga": {
-      "lastOkAt": "2026-12-23T11:09:58.797041+00:00",
+      "lastOkAt": "2026-12-24T11:10:56.293728+00:00",
       "verdict": "OK",
-      "items": 348
+      "items": 358
     },
     "sweden": {
-      "lastOkAt": "2026-12-23T11:10:02.669195+00:00",
+      "lastOkAt": "2026-12-24T11:11:00.643406+00:00",
       "verdict": "OK",
       "items": 40
     },
     "milongasch": {
-      "lastOkAt": "2026-12-23T11:10:07.714773+00:00",
+      "lastOkAt": "2026-12-24T11:11:06.645052+00:00",
       "verdict": "OK",
-      "items": 16
+      "items": 17
     },
     "oslo": {
-      "lastOkAt": "2026-12-23T11:10:08.332410+00:00",
+      "lastOkAt": "2026-12-24T11:11:07.221817+00:00",
       "verdict": "OK",
       "items": 9
     },
     "vienna": {
-      "lastOkAt": "2026-12-23T11:10:15.916426+00:00",
+      "lastOkAt": "2026-12-24T11:11:15.083863+00:00",
       "verdict": "OK",
       "items": 16
     },
     "italy": {
-      "lastOkAt": "2026-12-23T11:10:31.778526+00:00",
+      "lastOkAt": "2026-12-24T11:11:36.679675+00:00",
       "verdict": "OK",
-      "items": 46
+      "items": 45
     },
     "london": {
-      "lastOkAt": "2026-12-23T11:10:39.682179+00:00",
+      "lastOkAt": "2026-12-24T11:11:46.382029+00:00",
       "verdict": "OK",
       "items": 34
     },
     "netherlands": {
-      "lastOkAt": "2026-12-23T11:11:05.139866+00:00",
-      "verdict": "OK",
-      "items": 35
-    },
-    "tangoargentin": {
-      "lastOkAt": "2026-12-23T11:11:07.122484+00:00",
+      "lastOkAt": "2026-12-24T11:12:19.681598+00:00",
       "verdict": "OK",
       "items": 34
     },
+    "tangoargentin": {
+      "lastOkAt": "2026-12-24T11:12:21.745533+00:00",
+      "verdict": "OK",
+      "items": 33
+    },
     "tangoprague": {
-      "lastOkAt": "2026-12-23T11:11:15.605440+00:00",
+      "lastOkAt": "2026-12-24T11:12:30.807674+00:00",
       "verdict": "OK",
       "items": 7
     },
     "krakow": {
-      "lastOkAt": "2026-12-23T11:11:17.237455+00:00",
+      "lastOkAt": "2026-12-24T11:12:32.815510+00:00",
       "verdict": "OK",
       "items": 9
     },
     "milongaro": {
-      "lastOkAt": "2026-12-23T11:11:30.192077+00:00",
+      "lastOkAt": "2026-12-24T11:12:47.144965+00:00",
       "verdict": "OK",
       "items": 4
     },
     "tangocat": {
-      "lastOkAt": "2026-12-23T11:19:12+00:00",
+      "lastOkAt": "2026-12-24T11:19:28+00:00",
       "verdict": "OK",
       "items": null
     },
     "tmd": {
-      "lastOkAt": "2026-12-22T11:09:13+00:00",
-      "verdict": "WARN",
+      "lastOkAt": "2026-12-24T11:19:28+00:00",
+      "verdict": "OK",
       "items": null
     }
   }
