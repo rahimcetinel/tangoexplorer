@@ -97,14 +97,27 @@ test('the time scopes change the result window', async ({ page }) => {
 });
 
 test('an event opens in the right panel and close returns to the filters', async ({ page }) => {
-  await page.goto('/now?city=Istanbul&when=month');
+  await page.goto('/now');
+  // Any city with an event left this month; Istanbul does not always have one.
+  const city = await page.evaluate(() => {
+    const all = JSON.parse(
+      document.querySelector('[data-now-all-events]')?.textContent ?? '[]',
+    ) as { ci: string; st: string; en: string }[];
+    const now = new Date();
+    const start = now.toLocaleDateString('en-CA');
+    const end = new Date(now.getFullYear(), now.getMonth() + 1, 0).toLocaleDateString('en-CA');
+    return all.find((event) => event.ci && event.st <= end && event.en >= start)?.ci ?? null;
+  });
+  expect(city, 'no event left this month').not.toBeNull();
+  await page.goto(`/now?city=${encodeURIComponent(city!)}&when=month`);
+  const listUrl = page.url();
   await page.locator('.app-now-section').first().locator('a[data-detail-link]').first().click();
   const panel = page.locator('[data-detail-panel]');
   await expect(panel).toHaveClass(/is-open/);
   await expect(page).toHaveURL(/\/news\//);
   await page.locator('[data-detail-close]').click();
   await expect(panel).not.toHaveClass(/is-open/);
-  await expect(page).toHaveURL(/\/now\?city=Istanbul&when=month/);
+  await expect(page).toHaveURL(listUrl);
 });
 
 test('the home page shows a happening-now strip for the saved city', async ({ page }) => {
