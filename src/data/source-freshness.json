@@ -1,28 +1,28 @@
 {
-  "generatedAt": "2026-12-24T12:39:17+00:00",
+  "generatedAt": "2026-12-25T11:28:34+00:00",
   "sources": {
     "hoymilonga": {
-      "lastOkAt": "2026-12-24T12:31:55.582430+00:00",
+      "lastOkAt": "2026-12-25T11:20:17.661557+00:00",
       "verdict": "OK",
-      "items": 318
+      "items": 321
     },
     "sweden": {
-      "lastOkAt": "2026-12-24T12:32:01.655694+00:00",
+      "lastOkAt": "2026-12-25T11:20:22.523480+00:00",
       "verdict": "OK",
       "items": 40
     },
     "milongasch": {
-      "lastOkAt": "2026-12-24T12:32:07.686699+00:00",
+      "lastOkAt": "2026-12-25T11:20:28.699988+00:00",
       "verdict": "OK",
       "items": 17
     },
     "oslo": {
-      "lastOkAt": "2026-12-24T12:32:08.247971+00:00",
+      "lastOkAt": "2026-12-25T11:20:29.091700+00:00",
       "verdict": "OK",
       "items": 9
     },
     "vienna": {
-      "lastOkAt": "2026-12-24T12:32:16.874586+00:00",
+      "lastOkAt": "2026-12-25T11:20:36.947656+00:00",
       "verdict": "OK",
       "items": 16
     },
@@ -42,33 +42,33 @@
       "items": 34
     },
     "tangoargentin": {
-      "lastOkAt": "2026-12-24T12:32:54.798140+00:00",
+      "lastOkAt": "2026-12-25T11:20:39.454093+00:00",
       "verdict": "OK",
       "items": 33
     },
     "tangoprague": {
-      "lastOkAt": "2026-12-24T12:33:06.031936+00:00",
+      "lastOkAt": "2026-12-25T11:20:49.985922+00:00",
       "verdict": "OK",
       "items": 7
     },
     "krakow": {
-      "lastOkAt": "2026-12-24T12:33:08.023688+00:00",
+      "lastOkAt": "2026-12-25T11:20:52.414682+00:00",
       "verdict": "OK",
       "items": 9
     },
     "milongaro": {
-      "lastOkAt": "2026-12-24T12:33:22.942884+00:00",
+      "lastOkAt": "2026-12-25T11:21:06.085859+00:00",
       "verdict": "OK",
       "items": 4
     },
     "tangocat": {
-      "lastOkAt": "2026-12-24T12:39:17+00:00",
+      "lastOkAt": "2026-12-25T11:28:34+00:00",
       "verdict": "OK",
       "items": null
     },
     "tmd": {
       "lastOkAt": "2026-12-24T12:39:17+00:00",
-      "verdict": "OK",
+      "verdict": "WARN",
       "items": null
     }
   }
