@@ -18,6 +18,8 @@ country: "Slovenia"
 city: "Ljubljana"
 eventStart: 2027-04-01
 eventEnd: 2027-04-04
+edition: 20
+registrationStart: 2026-12-24
 ---
 
 20th Ljubljana International Tango Festival is listed (April 1-4, 2027) in Slovenia, Ljubljana. This is a date and place summary, not a copy of the source programme.
