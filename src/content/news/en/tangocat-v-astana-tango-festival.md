@@ -18,6 +18,9 @@ country: "Kazakhstan"
 city: "Astana"
 eventStart: 2027-10-20
 eventEnd: 2027-10-25
+image: "/events/tangocat-v-astana-tango-festival.jpg"
+imageCredit: "Event image (tangocat.net)"
+imageSourceUrl: https://astana-tango-festival.web.app/img/og-cover.png
 ---
 
 V Astana Tango Festival is listed (October 20-25, 2027) in Kazakhstan, Astana. This is a date and place summary, not a copy of the source programme.
