@@ -21,6 +21,8 @@ eventEnd: 2027-05-09
 image: "/events/tangocat-tango-youth-gathering-hamburg.jpg"
 imageCredit: "Event image (tangocat.net)"
 imageSourceUrl: https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=2879350012488501
+edition: 2
+registrationStart: 2026-12-06
 ---
 
 Tango Youth Gathering Hamburg is listed (May 6-9, 2027) in Germany, Seevetal. This is a date and place summary, not a copy of the source programme.
