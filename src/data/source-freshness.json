@@ -1,28 +1,28 @@
 {
-  "generatedAt": "2026-12-30T11:43:05+00:00",
+  "generatedAt": "2026-12-31T12:04:46+00:00",
   "sources": {
     "hoymilonga": {
-      "lastOkAt": "2026-12-30T11:33:28.653826+00:00",
+      "lastOkAt": "2026-12-31T11:55:55.645350+00:00",
       "verdict": "OK",
-      "items": 308
+      "items": 333
     },
     "sweden": {
-      "lastOkAt": "2026-12-30T11:33:33.381709+00:00",
+      "lastOkAt": "2026-12-31T11:55:59.578487+00:00",
       "verdict": "OK",
       "items": 40
     },
     "milongasch": {
-      "lastOkAt": "2026-12-30T11:33:39.024643+00:00",
+      "lastOkAt": "2026-12-31T11:56:12.126534+00:00",
       "verdict": "OK",
       "items": 16
     },
     "oslo": {
-      "lastOkAt": "2026-12-30T11:33:39.822533+00:00",
+      "lastOkAt": "2026-12-31T11:56:13.900826+00:00",
       "verdict": "OK",
-      "items": 6
+      "items": 7
     },
     "vienna": {
-      "lastOkAt": "2026-12-30T11:33:48.537577+00:00",
+      "lastOkAt": "2026-12-31T11:56:22.153912+00:00",
       "verdict": "OK",
       "items": 17
     },
@@ -42,32 +42,32 @@
       "items": 34
     },
     "tangoargentin": {
-      "lastOkAt": "2026-12-30T11:34:18.038175+00:00",
+      "lastOkAt": "2026-12-31T11:56:24.589277+00:00",
       "verdict": "OK",
       "items": 34
     },
     "tangoprague": {
-      "lastOkAt": "2026-12-30T11:34:28.965982+00:00",
+      "lastOkAt": "2026-12-31T11:56:33.339590+00:00",
       "verdict": "OK",
       "items": 7
     },
     "krakow": {
-      "lastOkAt": "2026-12-30T11:34:30.994851+00:00",
+      "lastOkAt": "2026-12-31T11:56:35.376307+00:00",
       "verdict": "OK",
       "items": 7
     },
     "milongaro": {
-      "lastOkAt": "2026-12-30T11:34:45.484838+00:00",
+      "lastOkAt": "2026-12-31T11:56:48.223434+00:00",
       "verdict": "OK",
       "items": 4
     },
     "tangocat": {
-      "lastOkAt": "2026-12-30T11:43:05+00:00",
+      "lastOkAt": "2026-12-31T12:04:46+00:00",
       "verdict": "OK",
       "items": null
     },
     "tmd": {
-      "lastOkAt": "2026-12-30T11:43:05+00:00",
+      "lastOkAt": "2026-12-31T12:04:46+00:00",
       "verdict": "OK",
       "items": null
     }
